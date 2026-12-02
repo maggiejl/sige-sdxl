@@ -1,4 +1,54 @@
-# Spatially Incremental Generative Engine (SIGE)
+# Efficient Image Editing Integrating SIGE with Stable Diffusion XL
+
+## How to reproduce our results
+
+Our course project ports SIGE to [Stable Diffusion XL](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) for SDEdit-style image editing. All of our code is in [`sdxl/`](sdxl), and our raw results, including the ones presented in the report, are committed in [`sdxl/ablation_results/`](sdxl/ablation_results). 
+
+**Requirements.** An NVIDIA GPU with CUDA. SDXL runs in fp32 since SIGE's kernels are fp32-only. For our experiments, we used an A100, an H200, and an RTX 5070 Ti Laptop GPU. The SDXL weights (several GB) are downloaded from Hugging Face on first use.
+
+**1. Install** (builds SIGE's CUDA kernels; takes a few minutes):
+
+```bash
+git clone https://github.com/maggiejl/sige.git && cd sige
+pip install -e .
+pip install diffusers transformers accelerate lpips matplotlib
+```
+
+**2. Check correctness** (sparse output should match dense when nothing is edited):
+
+```bash
+cd sdxl
+python test_equivalence.py               # CPU, tiny random U-Net, seconds
+python test_equivalence.py --pretrained  # real SDXL U-Net, needs a GPU
+```
+
+**3. Run the experiments.** This runs the baseline (10% edit), edit-size (1–60%), and tile-size ablations, each on dense SDXL, SIGE (conv) and SIGE (conv+attn) over three prompts. It takes about 20 minutes on an H200 and longer on smaller GPUs.
+
+```bash
+bash run_ablations.sh                    # or a subset: bash run_ablations.sh baseline edit_size
+```
+
+On a Slurm cluster, you can submit it as a job instead and choose your own partition and GPU:
+
+```bash
+sbatch -p <partition> --gres=gpu:1 run_ablations.sh
+```
+
+Results are written to `outputs/ablations/<gpu>/{baseline,edit_size,block_size}/`. The output folder is named after your GPU automatically.
+
+**4. Recreate the report tables.**
+
+```bash
+mkdir -p ablation_results/<gpu> && cp -r outputs/ablations/<gpu>/. ablation_results/<gpu>/
+python make_tables.py ablation_results   # ablation_results/tables.{md,tex}
+python compare_gpus.py ablation_results  # ablation_results/cross_gpu.{csv,tex}
+```
+
+The resulting MACs should match our results, while the latency and speedup depend on the GPU. PSNR / LPIPS should land within a few dB as images differ slightly between GPUs due to floating-point differences (see the hardware analysis in our report).
+
+
+
+## Spatially Incremental Generative Engine (SIGE)
 
 ### [Paper](https://arxiv.org/abs/2211.02048) | [Project](https://www.cs.cmu.edu/~sige/) | [Slides](https://www.cs.cmu.edu/~sige/resources/slides.key) | [YouTube](https://youtu.be/rDPotGoPPkQ)
 
