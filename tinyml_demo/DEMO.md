@@ -1,5 +1,7 @@
 # SIGE + SDXL Demo
 
+**Video:** a recording of this demo is [here](https://www.dropbox.com/scl/fi/3t9f0g4ze5xdhepyvn1dn/tinyml_demo.mp4?rlkey=pwkkff0qcr9tcigxin7v3yezj&st=pckfp9pg&dl=0).
+
 `demo.ipynb` applies one edit to an image with standard (dense) SDXL and with SIGE-SDXL. It reports how much faster SIGE runs and how closely its output matches dense SDXL.
 
 ## Requirements
@@ -7,10 +9,10 @@
 - An NVIDIA GPU. SIGE's sparse kernels are CUDA-only and run in fp32.
   - 24 GB or more (A100, H200, RTX 4090): works with default settings.
   - 12–16 GB (e.g. RTX 5070 Ti Laptop): set `LOW_MEMORY = True`.
-- SIGE installed and the SDXL dependencies, as in [`README.md`](README.md):
+- SIGE installed and the SDXL dependencies, as in the [main README](../README.md):
 
   ```bash
-  pip install -e ..          # from the sdxl/ folder; builds SIGE's CUDA kernels
+  pip install -e ..         # from the tinyml_demo/ folder; builds SIGE's CUDA kernels
   pip install diffusers transformers accelerate lpips matplotlib jupyter
   ```
 
@@ -18,7 +20,7 @@
 
 ## Running the demo
 
-From the `sdxl/` folder:
+From the `tinyml_demo/` folder:
 
 ```bash
 jupyter notebook demo.ipynb
@@ -58,6 +60,8 @@ sige_conv_attn        502      3.16x      87.2 ±  0.1     2.07x
 - **MACs** are the same on every GPU, but **latency and speedup** are not. For the same edit, the RTX 5070 Ti Laptop gives about 1.6×, and the H200 gives less than the A100. Laptop timings can vary noticeably between runs.
 
 **Step 5** shows five images: the original, the edited input, and the outputs of dense SDXL, SIGE (conv), and SIGE (conv+attn). Each output is labeled with its latency, and the SIGE outputs also show PSNR and LPIPS compared with dense SDXL. At a 5% edit, expect roughly 30–34 dB PSNR and LPIPS around 0.01–0.03, which means the outputs look nearly identical. Small pixel differences come from numerical drift over the 40 denoising steps.
+
+The slides in `SIGE_SDXL_image_tables_by_GPU.pptx` show our image results on all three GPUs.
 
 ## Things to try
 

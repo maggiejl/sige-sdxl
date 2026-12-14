@@ -4,6 +4,10 @@
 
 Our course project ports SIGE to [Stable Diffusion XL](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) for SDEdit-style image editing. All of our code is in [`sdxl/`](sdxl), and our raw results, including the ones presented in the report, are committed in [`sdxl/ablation_results/`](sdxl/ablation_results). 
 
+### Demo
+
+Our demo is in [`tinyml_demo/`](tinyml_demo). [`tinyml_demo/demo.ipynb`](tinyml_demo/demo.ipynb) applies one edit with dense SDXL and with SIGE-SDXL and compares their latency and output quality, and [`tinyml_demo/DEMO.md`](tinyml_demo/DEMO.md) explains how to run it. The folder also has slides of our image results on all three GPUs. A video of the demo is [here](https://www.dropbox.com/scl/fi/3t9f0g4ze5xdhepyvn1dn/tinyml_demo.mp4?rlkey=pwkkff0qcr9tcigxin7v3yezj&st=pckfp9pg&dl=0).
+
 **Requirements.** An NVIDIA GPU with CUDA. SDXL runs in fp32 since SIGE's kernels are fp32-only. For our experiments, we used an A100, an H200, and an RTX 5070 Ti Laptop GPU. The SDXL weights (several GB) are downloaded from Hugging Face on first use.
 
 **1. Install** (builds SIGE's CUDA kernels; takes a few minutes):
