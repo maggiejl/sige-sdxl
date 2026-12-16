@@ -195,3 +195,4 @@ We thank [torchprofile](https://github.com/zhijian-liu/torchprofile) for MACs me
 
 We thank Yaoyao Ding, Zihao Ye, Lianmin Zheng, Haotian Tang, and Ligeng Zhu for the helpful comments on the engine design. We also thank George Cazenavette, Kangle Deng, Ruihan Gao, Daohan Lu, Sheng-Yu Wang and Bingliang Zhang for their valuable feedback. The project is partly supported by NSF, MIT-IBM Watson AI Lab, Kwai Inc, and Sony Corporation.
 # sdxl_sige
+# sdxl_sige
